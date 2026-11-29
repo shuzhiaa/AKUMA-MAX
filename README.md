@@ -29,7 +29,7 @@
 - 网页完整版：<https://shuzhiaa.github.io/AKUMA-MAX/>
 - 单文件手机版：<https://shuzhiaa.github.io/AKUMA-MAX/mobile.html>（约 13MB）
 - 演示版（不含词库，只看界面与 AI 教练）：<https://shuzhiaa.github.io/AKUMA-MAX/demo/>
-- 安卓 APK：[Releases 最新版](https://github.com/shuzhiaa/AKUMA-MAX/releases/latest)（约 202MB）
+- 安卓 APK：[Releases 最新版](https://github.com/shuzhiaa/AKUMA-MAX/releases/latest)（约 200MB）
 
 > 网页链接打不开时，多半是网络问题。换[单文件手机版](https://shuzhiaa.github.io/AKUMA-MAX/mobile.html)或装 APK——两者都不依赖网络。
 
@@ -40,8 +40,8 @@
 ### 下载安卓 APK
 
 1. 打开 [Releases 页面](https://github.com/shuzhiaa/AKUMA-MAX/releases/latest)。
-2. 找到最新版本号（例如 `v1.3.3`），展开下面的 **Assets**。
-3. 点击 `AkumaMax-1.3.3-signed.apk` 下载。同名的 `.txt` 是签名与安全自检说明，可以不看。
+2. 找到最新版本号（例如 `v1.3.4`），展开下面的 **Assets**。
+3. 点击 `AkumaMax-1.3.4-signed.apk` 下载。同名的 `.txt` 是签名与安全自检说明，可以不看。
 4. 按下一节安装。
 
 浏览器提示"文件太大 / 不安全"是 200MB 级安装包的常见误报，选"保留"即可。安装前请确认文件来自本仓库的 Releases。

@@ -55,7 +55,7 @@ Akuma Max 是一个**纯前端、无后端**的英语学习工具。本仓库只
 
 1. **不想安装**：打开 https://shuzhiaa.github.io/AKUMA-MAX/ ，电脑手机浏览器都能用。
 2. **想离线放进手机**：打开 `mobile.html`，用浏览器"添加到主屏幕"；它内联 98 份数据，断网可查词、做 68 套真题。
-3. **想要 App**：到 Releases 下载 `AkumaMax-<版本>-signed.apk`，允许一次"未知来源"后安装；约 202MB，可覆盖旧版并保留学习记录。
+3. **想要 App**：到 Releases 下载 `AkumaMax-<版本>-signed.apk`，允许一次"未知来源"后安装；约 200MB，可覆盖旧版并保留学习记录。
 4. 首次使用：做一次水平测试（或跳过）→ 设每日目标 → 今日页开始复习。
 5. **词书与难度在「学习」页底部**，不在设置页；词库共 17 本词书 + "全部词书"。
 6. 数据全部存本地（IndexedDB / App 本地存储），无账号、无服务端上传；AI 功能需用户自己填 API Key。
@@ -169,6 +169,7 @@ gh release create v<版本> --repo shuzhiaa/AKUMA-MAX \
 12. **改写历史后要连带处理 tag**：`refs/tags/*` 指向改写前的旧提交时，即使 `main` 已全部归一，贡献者列表仍会算上旧邮箱。`filter-branch` 不会动 tag，需手动把 tag 重指向内容树相同的等价提交（`gh api -X PATCH repos/.../git/refs/tags/<tag> --input -`，body 为 `{"sha":"...","force":true}`）。
 13. **Contributors 是异步快照**：改写历史后列表不会立刻刷新，可能长期停留在旧计数。`refs/pull/*` 是只读引用、删不掉，它祖先链里的旧提交会计入统计。遇到这种情况只能等 GitHub 后台重建，或切换仓库可见性强制重算。
 14. **PR 分支要基于当前 main**：从旧 main 分叉的分支带着改写前的历史，即使内容已被吸收也不能合并（无共同祖先）。让贡献者从当前 main 重建分支。
+15. **Release 附件名用 ASCII**：`gh release create` 上传中文文件名会被截断（`AkumaMax-1.3.4-签名与安全自检.txt` → `AkumaMax-1.3.4-.txt`）。上传前先复制成 `AkumaMax-<版本>-security-check.txt` 这类英文名；若已传错，用 `gh release delete-asset <tag> <错名> --yes` 删掉再补传。
 
 ---
 
@@ -178,7 +179,7 @@ gh release create v<版本> --repo shuzhiaa/AKUMA-MAX \
 - 数据完整性：`mobile.html` 内联 98 份数据、21,430 词、68 套真题（`exams/` 下 69 个 JSON，含 `index.json`）。
 - 品牌与隐私：`grep -ril "lexicard" <本目录> --exclude-dir=.git --exclude=AGENTS.md` 应无输出；`grep -rIl "127.0.0.1" <本目录> --exclude-dir=.git --exclude=AGENTS.md` 应无输出（本文件含验证命令示例，故排除）。
 - 文档数字：README 与 AGENTS 里的词数、套数、体积要与产物一致；改动后重新核对，不要沿用旧值。
-- APK：`apksigner verify` + `aapt2 dump badging` + 文件大小约 202MB。
+- APK：`apksigner verify` + `aapt2 dump badging` + 文件大小约 200MB。
 - GitHub：仓库 main 分支最新提交、Pages build 状态 built、Releases 资源可下载（HTTP 200 + Content-Length 正确）。
 
 ---
