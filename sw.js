@@ -33,8 +33,9 @@
    v95：不再向本机回环端口发探活请求（侧车地址只认用户配置）。
    v96：阅读器三版改造（划词卡片：译文走双语对照那套翻译、短解释独立成一次请求、
         译文按句单元缓存、点词查词、点外部即收起）。
+   v97：全站英语单词可点（统一 ClickableText）+ 所有浮层可拖动（统一 useDragPanel）。
 */
-const CACHE = "akuma-max-v96";
+const CACHE = "akuma-max-v97";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
