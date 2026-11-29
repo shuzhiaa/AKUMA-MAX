@@ -1,6 +1,6 @@
 # 任务交接文档
 
-> 最后更新：2026-11-27（第二轮：PR #1 落地 + 输入框改造 + sw.js 修复）
+> 最后更新：2026-11-29（第三轮：阅读器三版改造 —— 划词卡片的译文/短解释/两级单位/点词查词/关闭方式；SW 缓存升 v96）
 > 适用对象：接手本项目的维护者或 AI 代理
 > 配套文档：[README.md](README.md)（用户教程）、[AGENTS.md](AGENTS.md)（维护手册）、[CONTRIBUTING.md](CONTRIBUTING.md)（协作流程）
 
@@ -54,13 +54,13 @@
 | 单文件手机版 | https://shuzhiaa.github.io/AKUMA-MAX/mobile.html |
 | 源码仓库（公开） | https://github.com/shuzhiaa/AKUMA-MAX |
 | 最新 Release | `v1.3.3`，含 `AkumaMax-1.3.3-signed.apk`（202MB）+ 签名自检 txt |
-| 站点体积 | **63.4 MB / 6,550 个文件** |
-| SW 缓存版本 | **`akuma-max-v95`** |
+| 站点体积 | **67.6 MB / 6,555 个文件** |
+| SW 缓存版本 | **`akuma-max-v96`** |
 | 词库 | 21,430 词（unique_word_count 与 words.length 一致）；`mobile.html` 内联 98 份数据 |
 | 词典分片 | `dict/` **26 个字母文件**（a–z 去掉无词条的首字母；`x.json`/`z.json` 为空对象，避免 404） |
 | 真题 | **68 套（四级 35 + 六级 33）**；`exams/` 下 69 个 JSON，其中一个为索引文件 |
-| 当前 JS 构建 | **`index-8hHR98hR.js`** |
-| `mobile.html` | **12.30 MB**（含内联 dict 26 个文件 + 题库 69 项） |
+| 当前 JS 构建 | **`index-D2fKZz3W.js`** |
+| `mobile.html` | **12.73 MB**（含内联 dict 26 个文件 + 题库 69 项） |
 
 ---
 
@@ -376,6 +376,26 @@ data/cet4-essay-anatomy-report.md    36 篇范文解剖
 data/cet4-drill-plan-report.md       专项提升计划
 data/cet4-writ-tran-report.md        真题写作/翻译规律
 ```
+
+### 11.6 阅读器三版改造（v96）
+
+本轮把阅读器的「划词解释」重做了一遍，三版互不干扰：
+
+| 改动 | 位置 | 关键判据 |
+|---|---|---|
+| 划词卡片的**译文**改走双语对照那套翻译（带本地缓存） | `src/lib/translate.ts` | 与段落对照同一份缓存，同句不重复烧 token |
+| **短解释**独立成一次请求，限死 1–2 句 / ≤60 汉字 | `src/lib/clone-prompts.ts` | 提示词里写死了句数与字数上限 |
+| 翻译与解释**并发**跑 | `src/components/reader/inline-card.tsx` | 总延迟 = max(两路)，不是相加 |
+| 译文与解释都**落本地**（IndexedDB `cloneCards`，DB v13→v14） | `src/lib/clone-cards.ts` | 刷新、导出备份后仍在 |
+| **两级单位**：译文按「句单元」存，解释按「选区」存 | `src/lib/sentence-unit.ts` | 选三个词 → 译文是那一整句的，不是上一段划词的 |
+| 选的词不完整时**自动补到完整词** | `src/lib/selection-snap.ts` | 先对齐再判型 |
+| 照搬版**点词查词**恢复可用 | `src/components/word-detail.tsx` | 词渲染成无 tabindex 的 `<span role="button">` |
+| 卡片**点外部即收起** / Esc / × 命中区 24×24 | `src/components/reader/inline-card.tsx` | 正文里要区分「新划词」与「点词」 |
+| 所有 AI 请求**思考强度设为最低** | `src/lib/ai.ts` | 各厂商字段名不同，400 时摘字段重发 |
+
+**一条不能回退的实测结论**：词若渲染成 `<button>` 或带 `tabindex`，Chromium 会清空原生选区
+（实测 `<span>` 拖选得 `"quick brown"`，`<button>` 与 `tabindex="-1"` 都得 `""`），
+照搬版的划词会直接失效。
 
 ---
 

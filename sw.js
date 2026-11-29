@@ -1,4 +1,4 @@
-﻿/* Akuma Max Service Worker —— 离线外壳 + 词库缓存 */
+/* Akuma Max Service Worker —— 离线外壳 + 词库缓存 */
 /*
    版本变更即换缓存名：activate 时自动清除旧缓存。
 
@@ -30,9 +30,11 @@
            不补的话第一次断网仍然打不开。
         3) 只清理本应用（akuma-max-）的旧缓存。Cache Storage 按 origin 共享，
            同一 github.io 域名下其他项目的缓存不能被误删。
-*/
    v95：不再向本机回环端口发探活请求（侧车地址只认用户配置）。
-const CACHE = "akuma-max-v95";
+   v96：阅读器三版改造（划词卡片：译文走双语对照那套翻译、短解释独立成一次请求、
+        译文按句单元缓存、点词查词、点外部即收起）。
+*/
+const CACHE = "akuma-max-v96";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
