@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 网页完整版 | https://shuzhiaa.github.io/AKUMA-MAX/ | 访问两次后完全离线 | 在线词典 + 浏览器语音 |
 | 单文件手机版 | `mobile.html`（12.30 MB） | 完全离线（数据全内联） | 同网页版 |
-| 安卓 APK | GitHub Releases `v1.3.4`（200MB） | 完全离线 | 端侧神经语音，音质最好 |
+| 安卓 APK | GitHub Releases `v1.3.5`（200MB） | 完全离线 | 端侧神经语音，音质最好 |
 
 **最需要接手人知道的四件事**：
 
@@ -53,7 +53,7 @@
 | 演示版 | https://shuzhiaa.github.io/AKUMA-MAX/demo/ |
 | 单文件手机版 | https://shuzhiaa.github.io/AKUMA-MAX/mobile.html |
 | 源码仓库（公开） | https://github.com/shuzhiaa/AKUMA-MAX |
-| 最新 Release | `v1.3.4`，含 `AkumaMax-1.3.4-signed.apk`（200MB）+ 签名自检 txt |
+| 最新 Release | `v1.3.5`，含 `AkumaMax-1.3.5-signed.apk`（200MB）+ 签名自检 txt |
 | 站点体积 | **67.6 MB / 6,555 个文件** |
 | SW 缓存版本 | **`akuma-max-v96`** |
 | 词库 | 21,430 词（unique_word_count 与 words.length 一致）；`mobile.html` 内联 98 份数据 |
@@ -74,7 +74,7 @@
 | 协作者 | `AurenQY`（write，2026-11-27 受邀并接受） |
 | 贡献者列表 | 显示 `shuzhiaa=7 / SguZhiAA=3`（**异步快照，非实时**，见 §5.3） |
 | 分支 | `main`、`collab/aurenqy-startup`（给 AurenQY 的起点，内容 = main） |
-| Tag | `v1.3.4`（最新）、`v1.3.3` → `48d0c1c`（历史 tag 已重指向改写后的等价提交） |
+| Tag | `v1.3.5`（最新）、`v1.3.3` → `48d0c1c`（历史 tag 已重指向改写后的等价提交） |
 | PR #1 | CLOSED，作者 AurenQY，6 项修复已全部落地，无法重新打开（无共同祖先） |
 | Topics | english-learning, vocabulary, spaced-repetition, offline-first, pwa, android, cet4, cet6, education, self-hosted |
 

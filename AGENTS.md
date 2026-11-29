@@ -160,16 +160,17 @@ gh release create v<版本> --repo shuzhiaa/AKUMA-MAX \
 3. **SW 缓存版本每次发版都改**；旧缓存可能留住首页，需要用户强制刷新。
 4. **Vite 的 `base` 是 `./`**：所以 Pages 子路径 `/AKUMA-MAX/` 下资源与 fetch 都正常；不要改成绝对路径。
 5. **端侧 TTS 三件套缺一不可**：模型文件 + 词表 + 文本前端数据。少给文本前端，引擎会“成功”返回几十毫秒静音；插件已有 `<0.15s` 判为失败的防线。不要删文本前端数据目录。
-6. **本地语音服务地址只认用户配置**：不要在代码里写死默认回环端口，否则每个访客打开页面都会去戳自己机器，控制台一片连接失败。
-7. **APK 资源用增量覆盖**：移动端构建配置里 `emptyOutDir:false`，不要批量删除移动端产物目录或 assets 目录。
-8. **无限更新**：`useEffect` 依赖父级内联函数 + 内部 setState 会死循环；回调要 `useCallback` + 幂等。
-9. **移动端抽屉**：Radix Sheet 打开时给 body 挂 `pointer-events:none`，路由变了没关会导致整页点不动。
-10. **弹层越界**：点词抽屉的横向偏移按触发词真实位置算，窄屏另有 CSS 兜底钉到视口底部；不要写死偏移量。
-11. **提交身份用 noreply**：本地 `git config user.email` 若还是个人邮箱，提交会被算到该邮箱绑定的**另一个**账号名下，仓库首页出现陌生贡献者。统一用 `341553122+shuzhiaa@users.noreply.github.com`（数字 = 账号 ID）。
-12. **改写历史后要连带处理 tag**：`refs/tags/*` 指向改写前的旧提交时，即使 `main` 已全部归一，贡献者列表仍会算上旧邮箱。`filter-branch` 不会动 tag，需手动把 tag 重指向内容树相同的等价提交（`gh api -X PATCH repos/.../git/refs/tags/<tag> --input -`，body 为 `{"sha":"...","force":true}`）。
-13. **Contributors 是异步快照**：改写历史后列表不会立刻刷新，可能长期停留在旧计数。`refs/pull/*` 是只读引用、删不掉，它祖先链里的旧提交会计入统计。遇到这种情况只能等 GitHub 后台重建，或切换仓库可见性强制重算。
-14. **PR 分支要基于当前 main**：从旧 main 分叉的分支带着改写前的历史，即使内容已被吸收也不能合并（无共同祖先）。让贡献者从当前 main 重建分支。
-15. **Release 附件名用 ASCII**：`gh release create` 上传中文文件名会被截断（`AkumaMax-1.3.4-签名与安全自检.txt` → `AkumaMax-1.3.4-.txt`）。上传前先复制成 `AkumaMax-<版本>-security-check.txt` 这类英文名；若已传错，用 `gh release delete-asset <tag> <错名> --yes` 删掉再补传。
+6. **模型“已就位”必须按 assets 真实长度校验**：1.3.4 及更早只看「文件是否大于 1MB」，历史版本一次被中断的复制留下半截 `.onnx`（长度仍大于 1MB）就会被判为完整，于是每次启动都跳过重拷、永远加载坏文件，报 `Protobuf parsing failed`，端侧语音永久静默。1.3.5 改为用 `AssetFileDescriptor.getLength()` 逐文件比对，长度不符即删掉重拷，并在复制后复核。改这块判定时不要再退回「只比大小阈值」。
+7. **本地语音服务地址只认用户配置**：不要在代码里写死默认回环端口，否则每个访客打开页面都会去戳自己机器，控制台一片连接失败。
+8. **APK 资源用增量覆盖**：移动端构建配置里 `emptyOutDir:false`，不要批量删除移动端产物目录或 assets 目录。
+9. **无限更新**：`useEffect` 依赖父级内联函数 + 内部 setState 会死循环；回调要 `useCallback` + 幂等。
+10. **移动端抽屉**：Radix Sheet 打开时给 body 挂 `pointer-events:none`，路由变了没关会导致整页点不动。
+11. **弹层越界**：点词抽屉的横向偏移按触发词真实位置算，窄屏另有 CSS 兜底钉到视口底部；不要写死偏移量。
+12. **提交身份用 noreply**：本地 `git config user.email` 若还是个人邮箱，提交会被算到该邮箱绑定的**另一个**账号名下，仓库首页出现陌生贡献者。统一用 `341553122+shuzhiaa@users.noreply.github.com`（数字 = 账号 ID）。
+13. **改写历史后要连带处理 tag**：`refs/tags/*` 指向改写前的旧提交时，即使 `main` 已全部归一，贡献者列表仍会算上旧邮箱。`filter-branch` 不会动 tag，需手动把 tag 重指向内容树相同的等价提交（`gh api -X PATCH repos/.../git/refs/tags/<tag> --input -`，body 为 `{"sha":"...","force":true}`）。
+14. **Contributors 是异步快照**：改写历史后列表不会立刻刷新，可能长期停留在旧计数。`refs/pull/*` 是只读引用、删不掉，它祖先链里的旧提交会计入统计。遇到这种情况只能等 GitHub 后台重建，或切换仓库可见性强制重算。
+15. **PR 分支要基于当前 main**：从旧 main 分叉的分支带着改写前的历史，即使内容已被吸收也不能合并（无共同祖先）。让贡献者从当前 main 重建分支。
+16. **Release 附件名用 ASCII**：`gh release create` 上传中文文件名会被截断（`AkumaMax-1.3.4-签名与安全自检.txt` → `AkumaMax-1.3.4-.txt`）。上传前先复制成 `AkumaMax-<版本>-security-check.txt` 这类英文名；若已传错，用 `gh release delete-asset <tag> <错名> --yes` 删掉再补传。
 
 ---
 
