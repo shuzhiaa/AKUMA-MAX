@@ -37,8 +37,10 @@
    v98：换掉 60 篇范文里的真超纲词（连六级真题都没考过的 171 → 14；
         剩余 12 个是词库归档问题，不是难度问题）。
    v99：4 篇抽象词密度超阈值的范文逐句改写，句式审计 60/60 全过。
+   v100：范文例题数据同步改写后的正文（240 条 locate 逐字对齐）；
+        词库定级加 df≤3 基础词下限 + 所有格词形还原，消掉归档噪声。
 */
-const CACHE = "akuma-max-v99";
+const CACHE = "akuma-max-v100";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
