@@ -34,8 +34,10 @@
    v96：阅读器三版改造（划词卡片：译文走双语对照那套翻译、短解释独立成一次请求、
         译文按句单元缓存、点词查词、点外部即收起）。
    v97：全站英语单词可点（统一 ClickableText）+ 所有浮层可拖动（统一 useDragPanel）。
+   v98：换掉 60 篇范文里的真超纲词（连六级真题都没考过的 171 → 14；
+        剩余 12 个是词库归档问题，不是难度问题）。
 */
-const CACHE = "akuma-max-v97";
+const CACHE = "akuma-max-v98";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
