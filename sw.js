@@ -39,8 +39,10 @@
    v99：4 篇抽象词密度超阈值的范文逐句改写，句式审计 60/60 全过。
    v100：范文例题数据同步改写后的正文（240 条 locate 逐字对齐）；
         词库定级加 df≤3 基础词下限 + 所有格词形还原，消掉归档噪声。
+   v101：词汇闸门收紧到「超纲=0」（真题里考过的不算、专名不算）；
+        例题 locate 闸门接进 npm run build 预检；3 处偏难抽象词换成朴素说法。
 */
-const CACHE = "akuma-max-v100";
+const CACHE = "akuma-max-v101";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
