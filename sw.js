@@ -44,8 +44,9 @@
    v102：范文扩充到 125 篇（新增 65 篇 2021-2025 动漫/科技/文化题材，成为主体）；
         AI 缓存 TTL/去重/片段复用、追问落库+IME 修复、照搬版朗读/本句义/自动短语、
         例题题干去模板化、范文续读。
+   v103：通用滚动位置恢复（切换板块再回来不回到顶部）。
 */
-const CACHE = "akuma-max-v102";
+const CACHE = "akuma-max-v103";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
