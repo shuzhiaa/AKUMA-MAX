@@ -41,8 +41,11 @@
         词库定级加 df≤3 基础词下限 + 所有格词形还原，消掉归档噪声。
    v101：词汇闸门收紧到「超纲=0」（真题里考过的不算、专名不算）；
         例题 locate 闸门接进 npm run build 预检；3 处偏难抽象词换成朴素说法。
+   v102：范文扩充到 125 篇（新增 65 篇 2021-2025 动漫/科技/文化题材，成为主体）；
+        AI 缓存 TTL/去重/片段复用、追问落库+IME 修复、照搬版朗读/本句义/自动短语、
+        例题题干去模板化、范文续读。
 */
-const CACHE = "akuma-max-v101";
+const CACHE = "akuma-max-v102";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
