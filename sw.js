@@ -46,7 +46,7 @@
         例题题干去模板化、范文续读。
    v103：通用滚动位置恢复（切换板块再回来不回到顶部）。
 */
-const CACHE = "akuma-max-v104";
+const CACHE = "akuma-max-v105";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
