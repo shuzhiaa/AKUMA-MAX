@@ -53,8 +53,10 @@ v108：AI 范文板块重做——105 篇阅读范文核心词密度对齐四级
         新增翻译 15 篇（中国文化 10 + 高频题材 5）与作文 10 篇（10 种公式结构）。
    v109：范文正文按段落切分（45 篇单段长文拆为 3–5 段），双语对照逐段对齐；
         短语弹窗在旧缓存下不显示的问题随新资源一并刷新。
+   v110：照搬版（clone）阅读器也把整条短语传进词弹窗——此前只有自用版/融合版
+        显示「关联短语」，照搬版点 green 词只出单词卡。
 */
-const CACHE = "akuma-max-v109";
+const CACHE = "akuma-max-v110";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
