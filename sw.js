@@ -45,8 +45,14 @@
         AI 缓存 TTL/去重/片段复用、追问落库+IME 修复、照搬版朗读/本句义/自动短语、
         例题题干去模板化、范文续读。
    v103：通用滚动位置恢复（切换板块再回来不回到顶部）。
+   v107：本地网关（Magpie/码道 DeepSeek V4.1 Flash）翻译请求加 reasoning_effort=minimal，
+        避免思考烧光 max_tokens 后 content 为空导致「AI 返回了空内容」翻译失败。
+v108：AI 范文板块重做——105 篇阅读范文核心词密度对齐四级真题（每百词 11+）；
+        短语引擎按句段/标点切分，禁止跨句拼假短语，点短语内任意词显示整条释义；
+        每篇阅读范文增加「短词填空 / 长篇阅读理解」可切换融合题；
+        新增翻译 15 篇（中国文化 10 + 高频题材 5）与作文 10 篇（10 种公式结构）。
 */
-const CACHE = "akuma-max-v106";
+const CACHE = "akuma-max-v108";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
