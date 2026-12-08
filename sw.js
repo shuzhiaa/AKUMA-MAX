@@ -55,8 +55,10 @@ v108：AI 范文板块重做——105 篇阅读范文核心词密度对齐四级
         短语弹窗在旧缓存下不显示的问题随新资源一并刷新。
    v110：照搬版（clone）阅读器也把整条短语传进词弹窗——此前只有自用版/融合版
         显示「关联短语」，照搬版点 green 词只出单词卡。
+   v111：105 篇阅读范文词汇难度整体上调：长度≥8 的词占比 9.5%→14.7%，
+        每篇不同长词 56→76；重点词表扩到 24 个/篇。
 */
-const CACHE = "akuma-max-v110";
+const CACHE = "akuma-max-v111";
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
