@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akuma Max</title>
-<link rel="icon" href="./icon.svg">
+<link rel="icon" href="/AKUMA-MAX/icon.svg">
 <style>
   html,body{height:100%;margin:0}
   body{display:flex;align-items:center;justify-content:center;background:#0b0b0c;color:#e6e6e6;
@@ -15,22 +15,18 @@
 <body>
 <div>
   <p>正在打开 Akuma Max…</p>
-  <p><a href="./">如果没有自动跳转，点这里</a></p>
+  <p><a href="/AKUMA-MAX/">如果没有自动跳转，点这里</a></p>
 </div>
 <script>
-// 从当前路径推导 base：去掉最后一段（404.html 本身），得到部署根。
-// 例：/AKUMA-MAX/404.html → /AKUMA-MAX/
-//     /AKUMA-MAX/library → /AKUMA-MAX/
-//     /AKUMA-MAX/demo/x  → /AKUMA-MAX/demo/
-(function () {
-  var p = location.pathname;
-  var isDemo = /\/demo(\/|$)/.test(p);
-  // 去掉文件名，再去掉 demo 这一层（demo 要保留）
-  var dir = p.replace(/[^/]*$/, "");
-  if (isDemo && !/\/demo\/$/.test(dir)) dir += "demo/";
-  var rest = p.replace(dir, "").replace(/^\/+/, "");
-  location.replace(dir + "#/" + rest);
-})();
+// GitHub Pages serves this file at the originally requested URL.
+const project = location.pathname.match(/^\/AKUMA-MAX(?=\/|$)/i)?.[0] || "";
+const route = location.pathname.slice(project.length).replace(/^\/+/, "");
+const demo = /^demo(?:\/|$)/.test(route);
+const base = project + (demo ? "/demo/" : "/");
+const rest = demo ? route.replace(/^demo\/*/, "") : route;
+const target = base + "#/" + rest + location.search;
+document.querySelector("a").href = target;
+location.replace(target);
 </script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+@media (prefers-reduced-motion: no-preference) {
+  main > .animate-fade-in-up { animation-duration: 120ms }
+  main .animate-card-in { animation-duration: 140ms }
+  [data-slot="sheet-content"][data-state="open"] { animation-duration: 160ms; transition-duration: 160ms }
+  [data-slot="sheet-content"][data-state="closed"] { animation-duration: 120ms; transition-duration: 120ms }
+}

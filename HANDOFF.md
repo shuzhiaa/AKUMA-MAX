@@ -1,7 +1,7 @@
 # 任务交接文档
 
 > 最后更新：2026-11-29（第三轮：阅读器三版改造 —— 划词卡片的译文/短解释/两级单位/点词查词/关闭方式；SW 缓存升 v96）
-> 适用对象：接手本项目的维护者或 AI 代理
+> 本文记录原发布版本的历史状态。当前热修分支的构建、部署和源码移植说明见 [维护手册](AGENTS.md) 和 [修复记录](REVIEW-FIXES.md)。
 > 配套文档：[README.md](README.md)（用户教程）、[AGENTS.md](AGENTS.md)（维护手册）、[CONTRIBUTING.md](CONTRIBUTING.md)（协作流程）
 
 ---
@@ -33,10 +33,10 @@
 
 | 目录 | 内容 | 状态 |
 |---|---|---|
-| `D:/LexiCard` | 英语版源码：React + TS + Vite、构建脚本、Android 工程 | 本地 git，无远程；工作区有 113 已跟踪改动 + 440 未跟踪文件 |
-| `D:/LexiCard-ghpages` | GitHub Pages 发布仓库，只存构建好的静态站点 | remote = `shuzhiaa/AKUMA-MAX`，main 分支 |
-| `D:/AkumaJP` | 日语版独立项目（另一条产品线） | 独立 git，已提交 2 次 |
-| `D:/ApkStart` + `D:/apkstart-runtime` | 安卓模拟器工具，用于在 PC 上验证 APK | 已跑通，13/13 自检通过 |
+| `<源码目录>` | 英语版源码：React + TS + Vite、构建脚本、Android 工程 | 本地 git，无远程；工作区有 113 已跟踪改动 + 440 未跟踪文件 |
+| `<发布目录>` | GitHub Pages 发布仓库，只存构建好的静态站点 | remote = `shuzhiaa/AKUMA-MAX`，main 分支 |
+| `<日语版目录>` | 日语版独立项目（另一条产品线） | 独立 git，已提交 2 次 |
+| `<模拟器目录>` + `<运行环境目录>` | 安卓模拟器工具，用于在 PC 上验证 APK | 已跑通，13/13 自检通过 |
 
 **边界规则**：
 - 改功能 → 去英语源码仓库，不要直接改 Pages 仓库里的 JS/JSON/HTML（下次构建会覆盖）。
@@ -52,7 +52,7 @@
 | Pages 站点 | https://shuzhiaa.github.io/AKUMA-MAX/ |
 | 演示版 | https://shuzhiaa.github.io/AKUMA-MAX/demo/ |
 | 单文件手机版 | https://shuzhiaa.github.io/AKUMA-MAX/mobile.html |
-| 源码仓库（公开） | https://github.com/shuzhiaa/AKUMA-MAX |
+| 发布仓库（公开） | https://github.com/shuzhiaa/AKUMA-MAX |
 | 最新 Release | `v1.3.5`，含 `AkumaMax-1.3.5-signed.apk`（200MB）+ 签名自检 txt |
 | 站点体积 | **67.6 MB / 6,555 个文件** |
 | SW 缓存版本 | **`akuma-max-v96`** |
@@ -72,7 +72,6 @@
 |---|---|
 | 所有者 | `shuzhiaa`（admin） |
 | 协作者 | `AurenQY`（write，2026-11-27 受邀并接受） |
-| 贡献者列表 | 显示 `shuzhiaa=7 / SguZhiAA=3`（**异步快照，非实时**，见 §5.3） |
 | 分支 | `main`、`collab/aurenqy-startup`（给 AurenQY 的起点，内容 = main） |
 | Tag | `v1.3.5`（最新）、`v1.3.3` → `48d0c1c`（历史 tag 已重指向改写后的等价提交） |
 | PR #1 | CLOSED，作者 AurenQY，6 项修复已全部落地，无法重新打开（无共同祖先） |
@@ -87,13 +86,7 @@
 
 ### 3.3 提交身份（重要）
 
-所有提交必须统一用 GitHub noreply 邮箱：
-
-```
-341553122+shuzhiaa@users.noreply.github.com
-```
-
-本地已配置好（`git config user.email`）。个人邮箱 `3278222392@qq.com` 绑定在另一个账号 `SguZhiAA` 名下，一旦用它提交，贡献者列表就会出现那个账号。
+提交前请核对 GitHub noreply 邮箱，个人邮箱与账号关联仅在本机管理。
 
 ---
 
@@ -101,11 +94,11 @@
 
 ### 4.1 Pages 仓库（干净）
 
-`D:/LexiCard-ghpages` 工作区干净。所有文档改动已推送。
+`<发布目录>` 工作区干净。所有文档改动已推送。
 
 ### 4.2 英语源码仓库（**需谨慎**）
 
-`D:/LexiCard` 工作区状态（2026-11-27 实测）：
+`<源码目录>` 工作区状态（2026-11-27 实测）：
 
 | 类别 | 数量 | 说明 |
 |---|---|---|
@@ -123,7 +116,7 @@
 
 ### 4.3 日语项目（干净）
 
-`D:/AkumaJP` 工作区干净，最新提交 `3d290c2`，30,564 词。未部署、未发布，处于「数据地基完成」阶段。
+`<日语版目录>` 工作区干净，最新提交 `3d290c2`，30,564 词。未部署、未发布，处于「数据地基完成」阶段。
 
 ---
 
@@ -153,16 +146,16 @@
 ### 6.1 改文档（最常见）
 
 ```bash
-cd /d/LexiCard-ghpages
+cd "$PUBLISH_DIR"
 # 改 README.md / AGENTS.md / CONTRIBUTING.md / HANDOFF.md
 git add README.md AGENTS.md CONTRIBUTING.md HANDOFF.md
 git commit -m "docs: 说明改了什么"
-timeout 300 env https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 git push origin main
+git push origin main
 ```
 
 ### 6.2 发网页版
 
-在 `D:/LexiCard` 按**严格顺序**执行：
+在 `<源码目录>` 按**严格顺序**执行：
 
 ```bash
 # 0) 前置自检（本轮新增，必做）
@@ -175,7 +168,7 @@ node --check public/sw.js          # 语法错一个字符，离线能力全废
 # 2) 完整版（内含 tsc -b）
 npm run build
 # 3) 单文件手机版，必须用未混淆的 dist
-node tools/bundle-single-html.mjs --out=release/lexicard-mobile.html --with-exams
+node tools/bundle-single-html.mjs --out=release/mobile.html --with-exams
 # 4) 混淆完整版
 node scripts/obfuscate-full.mjs
 # 5) 演示版
@@ -184,7 +177,7 @@ npm run build:demo
 node tools/assemble-publish.mjs
 # 7) 本地回归
 python tools/serve-spa.py release/publish-ex <端口>
-node tools/check-release.mjs --base=http://127.0.0.1:<端口>
+node tools/check-release.mjs --base=<本地测试地址>
 ```
 
 验证通过后，按 sha256 差集同步到 Pages 仓库（不要 `rm -rf`、不要按文件大小判断，同长度不同内容会漏）。
@@ -203,16 +196,14 @@ aapt2 dump badging <apk> | head -2
 gh release create v<版本> --repo shuzhiaa/AKUMA-MAX --title "Akuma Max v<版本>" --notes-file <说明> <apk> <自检txt>
 ```
 
-**签名证书**：`android/app/lexicard.release.jks` + `keystore.properties`，已 gitignore。丢失就无法覆盖升级，必须离线备份。
+**签名证书**：`<本地签名文件>` + `keystore.properties`，已 gitignore。丢失就无法覆盖升级，必须离线备份。
 
 ### 6.4 推送到 GitHub
 
-环境代理对 github.com 的 CONNECT 会 502，但 Clash 本机端口 `7897` 可用：
 
 ```bash
-timeout 300 env https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 git push origin main
+git push origin main
 ```
-
 `gh api` 命令则直接可用（走 api.github.com）。
 
 ### 6.5 离线能力的四个必查点（本轮踩出来的）
@@ -235,17 +226,16 @@ timeout 300 env https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:78
 
 | 项目 | 值 |
 |---|---|
-| 源码目录 | `D:/LexiCard` |
-| Pages 目录 | `D:/LexiCard-ghpages` |
-| Android SDK | `D:/android-sdk`（platforms/android-36、build-tools/36.0.0） |
+| 源码目录 | `<源码目录>` |
+| Pages 目录 | `<发布目录>` |
+| Android SDK | `$ANDROID_HOME`（platforms/android-36、build-tools/36.0.0） |
 | JDK | 21 |
-| Android 签名 | `android/app/lexicard-release.jks` + `keystore.properties`（已 gitignore） |
-| 浏览器测试 | `playwright-core`，Edge 路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` |
+| Android 签名 | `<本地签名文件>` + `keystore.properties`（已 gitignore） |
+| 浏览器测试 | playwright-core 配合本机 Edge |
 | Pages 模拟器 | `node tools/serve-pages-sim.mjs`（监听 4600，服务 `release/publish-ex`，模拟子路径 + 404 回退） |
 | 静态服务 | `python tools/serve-spa.py <目录> <端口>` |
 | AI mock 服务 | `node tools/mock-ai-server.mjs`（监听 4599，提供 `/ok` `/slow` `/stall` `/429` `/truncate` `/examples` `/sense`） |
 | GitHub CLI | 已用 keyring 登录 `shuzhiaa`；PAT 若泄露需撤销并重新生成 |
-| 代理 | github.com 走 `127.0.0.1:7897`；api.github.com 直连可用 |
 
 **注意**：磁盘紧张（C 盘曾因临时文件占满到 0 可用），大工程前先 `df -h` 检查。
 
@@ -294,7 +284,7 @@ timeout 300 env https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:78
 1. 读 [README.md](README.md) 了解用户视角，读 [AGENTS.md](AGENTS.md) 了解维护边界。
 2. 跑一次线上回归确认基线：`node tools/check-release.mjs --base=https://shuzhiaa.github.io/AKUMA-MAX`（应 9/9）。
 3. 跑一遍离线四项检查（§6.5）。
-4. 检查 `D:/LexiCard` 工作区，决定 113 个已跟踪改动的归属。
+4. 检查 `<源码目录>` 工作区，决定 113 个已跟踪改动的归属。
 5. 确认 GitHub 贡献者快照是否已刷新。
 6. 任何发版前，先确认源码工作区干净且与线上产物一致。
 

@@ -57,14 +57,26 @@ v108：AI 范文板块重做——105 篇阅读范文核心词密度对齐四级
         显示「关联短语」，照搬版点 green 词只出单词卡。
    v111：105 篇阅读范文词汇难度整体上调：长度≥8 的词占比 9.5%→14.7%，
         每篇不同长词 56→76；重点词表扩到 24 个/篇。
+   v112：首次安装缓存完整入口和范文分包，带内容哈希的资源按 URL 复用。
+   v113：词库跟随入口版本，按列打包，离线安装共用同一份数据。
+   v114：安装时重新获取页面，音频索引与范文包失败不影响核心离线功能。
 */
-const CACHE = "akuma-max-v111";
+const CACHE = "akuma-max-v114-c914a0e38b64";
+const ASSETS = ["./assets/index-0636466dafab.js","./assets/features-0636466dafab.js","./assets/lexicon-bf15a4cf02d6.json","./assets/index-BXmtWu1K.css"];
+const OPTIONAL = ["./assets/essays-fe84866e8d2b.js","./audio/words-index.json"];
 const CACHE_PREFIX = "akuma-max-";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
-  self.skipWaiting();
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const reload = url => new Request(url, {cache:"reload"});
+    await Promise.all([
+      cache.addAll([...SHELL, ...ASSETS].map(reload)),
+      ...OPTIONAL.map(url => cache.add(reload(url)).catch(() => {})),
+    ]);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (e) => {
@@ -106,7 +118,7 @@ self.addEventListener("fetch", (e) => {
   // （mobile.html / demo/ 各回各的），找不到才退回完整版 index.html。
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(req, {cache:"no-cache"})
         .then((res) => {
           if (res && res.ok && url.origin === self.location.origin) {
             const copy = res.clone();
@@ -130,27 +142,15 @@ self.addEventListener("fetch", (e) => {
 
   // 站内静态资源
   if (url.origin === self.location.origin) {
-    // 带内容 hash 的构建产物（assets/index-XXXX.js）：
-    // 文件名本身就变了，缓存优先只会让「新版本永远发不出去」。
-    // 这里走网络优先，失败回退缓存（离线仍可用）。
-    // hash 长度不固定：Vite 的 base64 hash 会出现 8 位、9 位，结尾还可能是 _ 或 -
-    // （实测 index-CXc6iddy.js 是 9 位、index-CH--vQoX.js 是 7 位含两个 -）。
-    // 原来写死 {8} 会把这些文件误判成「非 hashed」，结果离线缓存里进不去 → 白屏。
-    const isHashed = /\/assets\/.+-[A-Za-z0-9_-]{6,12}\.(js|css|woff2?|png|svg)$/.test(url.pathname);
-    if (isHashed) {
-      e.respondWith(
-        fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              // 必须 waitUntil：否则 SW 可能在 put 完成前被终止，
-              // 结果就是「访问过但没缓存」，离线打开白屏（实测复现过）。
-              e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}));
-            }
-            return res;
-          })
-          .catch(() => caches.match(req)),
-      );
+    // 内容发生变化时文件名也会变化。旧标签页仍可请求原文件。
+    if (/\/assets\/.+-[A-Za-z0-9_-]{6,12}\.(js|json|css|woff2?|png|svg)$/.test(url.pathname)) {
+      e.respondWith(caches.open(CACHE).then(async cache => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok) e.waitUntil(cache.put(req, res.clone()).catch(() => {}));
+        return res;
+      }));
       return;
     }
 

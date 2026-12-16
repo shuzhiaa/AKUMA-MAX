@@ -1,0 +1,18 @@
+{
+  "name": "akuma-max-release-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --check sw.js && node tools/ai-test.mjs && node tools/search-test.mjs && python -B -X utf8 -u tools/verify.py",
+    "site": "node tools/site.mjs",
+    "bench": "python -B -X utf8 -u tools/verify.py --bench && python -B -X utf8 -u tools/verify.py --flows",
+    "bench:search": "node tools/search-test.mjs --bench"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "esbuild": "0.28.2",
+    "eslint-scope": "9.1.3"
+  }
+}
