@@ -8,9 +8,26 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
     <title>Akuma Max · 英语学习辅助工具</title>
-    <script type="module" crossorigin src="./assets/index-BzoLKf3i.js"></script>
+    <script type="module" crossorigin src="./assets/index-0636466dafab.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BXmtWu1K.css">
-  <script>window.__LC_NO_LISTENING__=true;</script></head>
+  <script>window.__LC_NO_LISTENING__=true;</script><style>
+@media (prefers-reduced-motion: no-preference) {
+  main > .animate-fade-in-up { animation-duration: 120ms }
+  main .animate-card-in { animation-duration: 140ms }
+  [data-slot="sheet-content"][data-state="open"] { animation-duration: 160ms; transition-duration: 160ms }
+  [data-slot="sheet-content"][data-state="closed"] { animation-duration: 120ms; transition-duration: 120ms }
+}
+</style>
+<script>
+    if (['#/library','#/gallery','#/study'].includes(location.hash)) {
+      const link = document.createElement('link')
+      link.rel = 'preload'
+      link.as = 'fetch'
+      link.crossOrigin = 'anonymous'
+      link.href = './assets/lexicon-bf15a4cf02d6.json'
+      document.head.append(link)
+    }
+  </script></head>
   <body>
     <div id="root"></div>
   </body>

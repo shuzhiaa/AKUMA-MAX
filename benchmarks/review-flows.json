@@ -1,0 +1,68 @@
+{
+  "v111": [
+    {
+      "add": 2309.4,
+      "complete": 4276.3
+    },
+    {
+      "add": 2377,
+      "complete": 4335.3
+    },
+    {
+      "add": 2246.3,
+      "complete": 4192.8
+    },
+    {
+      "add": 2339.1,
+      "complete": 4303.3
+    },
+    {
+      "add": 2310.2,
+      "complete": 4273.6
+    }
+  ],
+  "round1": [
+    {
+      "add": 2402.7,
+      "complete": 4299.6
+    },
+    {
+      "add": 2358.5,
+      "complete": 4272.2
+    },
+    {
+      "add": 1832.4,
+      "complete": 3749.2
+    },
+    {
+      "add": 2362.7,
+      "complete": 4246
+    },
+    {
+      "add": 1859.8,
+      "complete": 3808
+    }
+  ],
+  "optimized": [
+    {
+      "add": 844.9,
+      "complete": 1804.3
+    },
+    {
+      "add": 730.6,
+      "complete": 1699.8
+    },
+    {
+      "add": 715.4,
+      "complete": 1549.4
+    },
+    {
+      "add": 838.5,
+      "complete": 1802
+    },
+    {
+      "add": 723.1,
+      "complete": 1570.1
+    }
+  ]
+}

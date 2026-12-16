@@ -1,0 +1,7 @@
+/assets/*.js text eol=lf
+/benchmarks/*.js text eol=lf
+/index.html text eol=lf
+/mobile.html text eol=lf
+/sw.js text eol=lf
+/tools/*.mjs text eol=lf
+/tools/*.py text eol=lf

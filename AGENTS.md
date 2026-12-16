@@ -2,7 +2,15 @@
 
 本文件面向需要继续修改、更新、发布本项目的 AI 代理。人类用户请看 `README.md`。
 
-**接手请先读**：[HANDOFF.md](HANDOFF.md) —— 项目全景、当前线上状态、未完成事项、工作区风险、环境配置。本文件聚焦"怎么改"，交接文档聚焦"现在是什么状况、接下来该做什么"。
+**接手请先读** [HANDOFF.md](HANDOFF.md) 了解原版背景。当前工作区的临时发布流程见下节。
+
+## v111 热修分支的适用范围
+
+本分支直接修复静态发布包。上游 React/TypeScript 工程尚未提供。工具固定读取提交 `635dc22`，依赖该版混淆后的结构，只适用于这次热修。缓存名中的 v114 是缓存代号。请勿用这套工具覆盖新的上游构建。
+
+- 在含该提交的完整仓库中运行 `npm ci --cache .perf/npm`、`npm run build`、`npm test`、`npm run site`。浏览器回归需要 Python Playwright 与 Chromium。
+- 站点产物为 `.perf/site/`。只部署该目录，保留已上线旧入口及配套的延迟加载文件。直接发布仓库根目录会公开测试工具、报告和对照文件。下文的根目录同步流程不适用于本热修分支。
+- 切换到新版源码前，把 `tools/search.mjs`、`learning.mjs`、`split.mjs`、`lexicon.mjs`、`mobile.mjs`、`motion.css` 中的性能改动及 `backup.mjs`、`review.mjs`、`build.mjs`、`sw.js` 和 `404.html` 中的修复移植回源工程。按 [审核修复记录](REVIEW-FIXES.md) 复测后再停用热修脚本。上游发版不会自动继承这里的修改。
 
 ## 0. 一句话定位
 
@@ -177,7 +185,7 @@ gh release create v<版本> --repo shuzhiaa/AKUMA-MAX \
 ## 6. 验证清单
 
 - 网页三形态：`node tools/check-release.mjs --base=<本地或线上地址>` → 9/9。
-- 数据完整性：`mobile.html` 内联 98 份数据、21,430 词、68 套真题（`exams/` 下 69 个 JSON，含 `index.json`）。
+- 数据完整性检查应以 `mobile.html` 内联 98 份数据、21,430 词、68 套真题为准。单文件中的真题数据另含一份 `index.json`，不要用整个发布目录的 JSON 文件数推算试卷套数。
 - 品牌与隐私：`grep -ril "lexicard" <本目录> --exclude-dir=.git --exclude=AGENTS.md` 应无输出；`grep -rIl "127.0.0.1" <本目录> --exclude-dir=.git --exclude=AGENTS.md` 应无输出（本文件含验证命令示例，故排除）。
 - 文档数字：README 与 AGENTS 里的词数、套数、体积要与产物一致；改动后重新核对，不要沿用旧值。
 - APK：`apksigner verify` + `aapt2 dump badging` + 文件大小约 200MB。
